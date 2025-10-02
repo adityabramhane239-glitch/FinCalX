@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FinCal - All-in-One Finance App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "chart.js": "https://esm.sh/chart.js@4.4.2/auto",
+        "jspdf": "https://esm.sh/jspdf@2.5.1",
+        "html2canvas": "https://esm.sh/html2canvas@1.4.1"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app-container">
+    <!-- Home View -->
+    <div id="home-view" class="view active">
+      <header class="app-header">
+        <h1>FinCal</h1>
+        <p>Your All-in-One Finance & Utility App</p>
+      </header>
+      <div class="card-grid">
+        <div class="category-card" data-target="investment-view">
+          <div class="card-icon">📈</div>
+          <h2>Investment</h2>
+          <p>SIP, Lumpsum, FD, RD</p>
+        </div>
+        <div class="category-card" data-target="loans-view">
+          <div class="card-icon">🏦</div>
+          <h2>Loans & Credit</h2>
+          <p>EMI, Eligibility & more</p>
+        </div>
+        <div class="category-card" data-target="tax-view">
+          <div class="card-icon">💰</div>
+          <h2>Tax & Salary</h2>
+          <p>Tax, HRA, Savings</p>
+        </div>
+        <div class="category-card" data-target="business-view">
+          <div class="card-icon">🏢</div>
+          <h2>Business & GST</h2>
+          <p>GST, Profit/Loss</p>
+        </div>
+         <div class="category-card" data-target="utilities-view">
+          <div class="card-icon">🔧</div>
+          <h2>Utilities</h2>
+          <p>Currency, Interest</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Category Views -->
+    <div id="investment-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="home-view" aria-label="Go back to home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Investment Calculators</h2>
+        </header>
+        <div class="calculator-list">
+            <div class="calculator-list-item" data-target="sip-calculator-view">SIP Calculator</div>
+            <div class="calculator-list-item" data-target="lumpsum-calculator-view">Lumpsum Calculator</div>
+            <div class="calculator-list-item" data-target="rd-calculator-view">Recurring Deposit (RD)</div>
+            <div class="calculator-list-item" data-target="fd-calculator-view">Fixed Deposit (FD)</div>
+            <div class="calculator-list-item" data-target="ppf-calculator-view">PPF Calculator</div>
+            <div class="calculator-list-item" data-target="gold-calculator-view">Gold Investment Calculator</div>
+            <div class="calculator-list-item" data-target="cagr-calculator-view">Stock/Equity CAGR Calculator</div>
+        </div>
+    </div>
+    
+     <div id="loans-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="home-view" aria-label="Go back to home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Loans & Credit</h2>
+        </header>
+        <div class="calculator-list">
+            <div class="calculator-list-item" data-target="emi-calculator-view">EMI Calculator</div>
+            <div class="calculator-list-item" data-target="eligibility-calculator-view">Loan Eligibility Calculator</div>
+            <div class="calculator-list-item" data-target="prepayment-calculator-view">Home Loan Prepayment</div>
+            <div class="calculator-list-item" data-target="loan-comparison-calculator-view">Loan Comparison Calculator</div>
+        </div>
+    </div>
+    
+    <div id="tax-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="home-view" aria-label="Go back to home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Tax & Salary</h2>
+        </header>
+        <div class="card-grid">
+            <div class="category-card" data-target="income-tax-calculators-view">
+                <div class="card-icon">🧾</div>
+                <h2>Income Tax</h2>
+                <p>Tax Liability, Savings</p>
+            </div>
+            <div class="category-card" data-target="salary-payroll-calculators-view">
+                <div class="card-icon">💼</div>
+                <h2>Salary / Payroll</h2>
+                <p>Net Salary, Gratuity</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="income-tax-calculators-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="tax-view" aria-label="Go back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Income Tax Calculators</h2>
+        </header>
+        <div class="calculator-list">
+            <div class="calculator-list-item" data-target="income-tax-calculator-view">Income Tax Calculator</div>
+            <div class="calculator-list-item" data-target="tax-savings-calculator-view">Tax Savings Calculator</div>
+            <div class="calculator-list-item" data-target="tds-calculator-view">TDS Deduction Calculator</div>
+            <div class="calculator-list-item" data-target="advance-tax-calculator-view">Advance Tax Calculator</div>
+        </div>
+    </div>
+
+    <div id="salary-payroll-calculators-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="tax-view" aria-label="Go back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Salary / Payroll Calculators</h2>
+        </header>
+        <div class="calculator-list">
+            <div class="calculator-list-item" data-target="gross-salary-calculator-view">Gross Salary Calculator</div>
+            <div class="calculator-list-item" data-target="net-salary-calculator-view">Net Take-Home Salary</div>
+            <div class="calculator-list-item" data-target="hra-calculator-view">HRA Calculator</div>
+            <div class="calculator-list-item" data-target="8th-pay-calculator-view">8th Pay Commission Calculator</div>
+            <div class="calculator-list-item" data-target="leave-encashment-calculator-view">Leave Encashment Calculator</div>
+            <div class="calculator-list-item" data-target="gratuity-calculator-view">Gratuity Estimator</div>
+            <div class="calculator-list-item" data-target="special-allowances-calculator-view">Special Allowances Calculator</div>
+            <div class="calculator-list-item" data-target="bonus-calculator-view">Bonus Calculator</div>
+            <div class="calculator-list-item" data-target="salary-slip-generator-view">Salary Slip Generator</div>
+            <div class="calculator-list-item" data-target="professional-tax-calculator-view">Professional Tax Calculator</div>
+        </div>
+    </div>
+
+
+    <div id="business-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="home-view" aria-label="Go back to home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Business & GST</h2>
+        </header>
+        <div class="calculator-list">
+             <div class="calculator-list-item" data-target="gst-calculator-view">GST Calculator</div>
+             <div class="calculator-list-item" data-target="pl-calculator-view">Profit & Loss Calculator</div>
+             <div class="calculator-list-item" data-target="invoice-calculator-view">Invoice Calculator</div>
+        </div>
+    </div>
+    
+    <div id="utilities-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="home-view" aria-label="Go back to home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Utilities</h2>
+        </header>
+        <div class="calculator-list">
+            <div class="calculator-list-item" data-target="currency-converter-view">Currency Converter</div>
+            <div class="calculator-list-item" data-target="interest-calculator-view">Simple & Compound Interest</div>
+            <div class="calculator-list-item" data-target="inflation-calculator-view">Inflation Calculator</div>
+            <div class="calculator-list-item" data-target="emi-rent-calculator-view">EMI vs Rent Comparison</div>
+        </div>
+    </div>
+
+
+    <!-- SIP Calculator View -->
+    <div id="sip-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="investment-view" aria-label="Go back to investment calculators">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg>
+            </button>
+            <h2>SIP Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="btn-group">
+                <button id="sip-type-monthly" class="btn-group-item active" data-type="monthly">Monthly SIP</button>
+                <button id="sip-type-stepup" class="btn-group-item" data-type="stepup">Step-up SIP</button>
+            </div>
+
+            <div class="form-group">
+                <label for="initial-investment">Initial Investment (optional)</label>
+                <input type="number" id="initial-investment" value="0" min="0">
+                <p class="error-message" id="initial-investment-error"></p>
+                <input type="range" id="initial-investment-slider" min="0" max="1000000" step="1000" value="0">
+            </div>
+            
+            <div class="form-group">
+                <div class="label-wrapper">
+                    <label for="monthly-investment">Monthly Investment</label>
+                    <div class="tooltip-container">
+                        <span class="tooltip-trigger" tabindex="0">?</span>
+                        <div class="tooltip">The fixed amount you plan to invest every month.</div>
+                    </div>
+                </div>
+                <input type="number" id="monthly-investment" value="5000">
+                <p class="error-message" id="monthly-investment-error"></p>
+                <input type="range" id="monthly-investment-slider" min="500" max="100000" step="500" value="5000">
+            </div>
+
+            <div id="step-up-group" class="form-group hidden">
+                <div class="label-wrapper">
+                    <label for="annual-increase">Annual Increase (%)</label>
+                     <div class="tooltip-container">
+                        <span class="tooltip-trigger" tabindex="0">?</span>
+                        <div class="tooltip">The percentage by which your monthly investment will increase each year.</div>
+                    </div>
+                </div>
+                <input type="number" id="annual-increase" value="10">
+                <p class="error-message" id="annual-increase-error"></p>
+                <input type="range" id="annual-increase-slider" min="0" max="25" step="1" value="10">
+            </div>
+
+            <div class="form-group">
+                <div class="label-wrapper">
+                    <label for="return-rate">Expected Return Rate (% p.a.)</label>
+                    <div class="tooltip-container">
+                         <span class="tooltip-trigger" tabindex="0">?</span>
+                        <div class="tooltip">The annual rate of return you expect from your investment. For equity mutual funds, a common range is 10-14%.</div>
+                    </div>
+                </div>
+                <input type="number" id="return-rate" value="12">
+                <p class="error-message" id="return-rate-error"></p>
+                <input type="range" id="return-rate-slider" min="1" max="30" step="1" value="12">
+            </div>
+            <div class="form-group">
+                 <div class="label-wrapper">
+                    <label for="time-period">Time Period (Years)</label>
+                    <div class="tooltip-container">
+                         <span class="tooltip-trigger" tabindex="0">?</span>
+                        <div class="tooltip">The total duration for which you plan to stay invested.</div>
+                    </div>
+                </div>
+                <input type="number" id="time-period" value="10">
+                <p class="error-message" id="time-period-error"></p>
+                <input type="range" id="time-period-slider" min="1" max="40" step="1" value="10">
+            </div>
+            <button id="calculate-sip-btn" class="cta-button">Calculate</button>
+
+            <div id="sip-results" class="results-container hidden">
+                <div id="sip-results-content">
+                    <div class="results-summary">
+                        <div class="result-item">
+                            <p>Invested Amount</p>
+                            <span id="sip-invested-amount"></span>
+                        </div>
+                        <div class="result-item">
+                            <p>Est. Returns</p>
+                            <span id="sip-estimated-returns"></span>
+                        </div>
+                        <div class="result-item">
+                            <p>Total Value</p>
+                            <span id="sip-total-value"></span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="sip-chart"></canvas>
+                    </div>
+                </div>
+                 <div class="results-actions">
+                    <button class="action-btn" id="share-sip-btn">Share</button>
+                    <button class="action-btn" id="pdf-sip-btn">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Lumpsum Calculator View -->
+    <div id="lumpsum-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="investment-view" aria-label="Go back to investment calculators"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Lumpsum Calculator</h2>
+        </header>
+        <div class="calculator-content">
+             <div class="form-group">
+                <label for="lumpsum-investment">Total Investment</label>
+                <input type="number" id="lumpsum-investment" value="100000">
+                <p class="error-message" id="lumpsum-investment-error"></p>
+                <input type="range" id="lumpsum-investment-slider" min="1000" max="10000000" step="1000" value="100000">
+            </div>
+            <div class="form-group">
+                <label for="lumpsum-return-rate">Expected Return Rate (% p.a.)</label>
+                <input type="number" id="lumpsum-return-rate" value="12">
+                <p class="error-message" id="lumpsum-return-rate-error"></p>
+                <input type="range" id="lumpsum-return-rate-slider" min="1" max="30" step="1" value="12">
+            </div>
+            <div class="form-group">
+                <label for="lumpsum-time-period">Time Period (Years)</label>
+                <input type="number" id="lumpsum-time-period" value="10">
+                 <p class="error-message" id="lumpsum-time-period-error"></p>
+                <input type="range" id="lumpsum-time-period-slider" min="1" max="40" step="1" value="10">
+            </div>
+            <button id="calculate-lumpsum-btn" class="cta-button">Calculate</button>
+            <div id="lumpsum-results" class="results-container hidden">
+                <div id="lumpsum-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Invested Amount</p><span id="lumpsum-invested-amount"></span></div>
+                        <div class="result-item"><p>Est. Returns</p><span id="lumpsum-estimated-returns"></span></div>
+                        <div class="result-item"><p>Total Value</p><span id="lumpsum-total-value"></span></div>
+                    </div>
+                    <div class="chart-container"><canvas id="lumpsum-chart"></canvas></div>
+                </div>
+                 <div class="results-actions">
+                    <button class="action-btn" id="share-lumpsum-btn">Share</button>
+                    <button class="action-btn" id="pdf-lumpsum-btn">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <!-- RD Calculator View -->
+    <div id="rd-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="investment-view" aria-label="Go back to investment calculators"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>RD Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="rd-monthly-investment">Monthly Deposit</label>
+                <input type="number" id="rd-monthly-investment" value="5000">
+                <input type="range" id="rd-monthly-investment-slider" min="500" max="50000" step="500" value="5000">
+            </div>
+            <div class="form-group">
+                <label for="rd-interest-rate">Interest Rate (% p.a.)</label>
+                <input type="number" id="rd-interest-rate" value="6.5">
+                <input type="range" id="rd-interest-rate-slider" min="3" max="10" step="0.1" value="6.5">
+            </div>
+            <div class="form-group">
+                <label for="rd-time-period">Time Period (Years)</label>
+                <input type="number" id="rd-time-period" value="5">
+                <input type="range" id="rd-time-period-slider" min="1" max="10" step="1" value="5">
+            </div>
+            <button id="calculate-rd-btn" class="cta-button">Calculate</button>
+            <div id="rd-results" class="results-container hidden">
+                <div id="rd-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Invested</p><span id="rd-invested-amount"></span></div>
+                        <div class="result-item"><p>Interest</p><span id="rd-interest-earned"></span></div>
+                        <div class="result-item"><p>Maturity Value</p><span id="rd-total-value"></span></div>
+                    </div>
+                    <div class="chart-container"><canvas id="rd-chart"></canvas></div>
+                </div>
+                <div class="results-actions">
+                    <button class="action-btn" id="share-rd-btn">Share</button>
+                    <button class="action-btn" id="pdf-rd-btn">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FD Calculator View -->
+    <div id="fd-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="investment-view" aria-label="Go back to investment calculators"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>FD Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="fd-principal">Principal Amount</label>
+                <input type="number" id="fd-principal" value="100000">
+                <input type="range" id="fd-principal-slider" min="1000" max="10000000" step="1000" value="100000">
+            </div>
+            <div class="form-group">
+                <label for="fd-interest-rate">Interest Rate (% p.a.)</label>
+                <input type="number" id="fd-interest-rate" value="7">
+                <input type="range" id="fd-interest-rate-slider" min="3" max="10" step="0.1" value="7">
+            </div>
+            <div class="form-group">
+                <label for="fd-time-period">Time Period (Years)</label>
+                <input type="number" id="fd-time-period" value="5">
+                <input type="range" id="fd-time-period-slider" min="1" max="20" step="1" value="5">
+            </div>
+            <div class="form-group">
+                <label>Compounding Frequency</label>
+                <div class="btn-group">
+                    <button class="btn-group-item" data-value="1">Yearly</button>
+                    <button class="btn-group-item" data-value="2">Half-Yearly</button>
+                    <button class="btn-group-item active" data-value="4">Quarterly</button>
+                </div>
+                <input type="hidden" id="fd-compounding" value="4">
+            </div>
+            <button id="calculate-fd-btn" class="cta-button">Calculate</button>
+            <div id="fd-results" class="results-container hidden">
+                <div id="fd-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Principal</p><span id="fd-invested-amount"></span></div>
+                        <div class="result-item"><p>Interest</p><span id="fd-interest-earned"></span></div>
+                        <div class="result-item"><p>Maturity Value</p><span id="fd-total-value"></span></div>
+                    </div>
+                    <div class="chart-container"><canvas id="fd-chart"></canvas></div>
+                </div>
+                <div class="results-actions">
+                    <button class="action-btn" id="share-fd-btn">Share</button>
+                    <button class="action-btn" id="pdf-fd-btn">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PPF Calculator View -->
+    <div id="ppf-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="investment-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>PPF Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="ppf-investment">Yearly Investment</label>
+                <input type="number" id="ppf-investment" value="150000">
+                <input type="range" id="ppf-investment-slider" min="500" max="150000" step="500" value="150000">
+            </div>
+            <div class="form-group">
+                <label for="ppf-interest-rate">Interest Rate (% p.a.)</label>
+                <input type="number" id="ppf-interest-rate" value="7.1" readonly>
+            </div>
+            <div class="form-group">
+                <label for="ppf-time-period">Time Period (Years)</label>
+                <input type="number" id="ppf-time-period" value="15">
+                 <input type="range" id="ppf-time-period-slider" min="15" max="50" step="5" value="15">
+            </div>
+            <p class="disclaimer">PPF has a lock-in of 15 years, extendable in blocks of 5. Interest rate is set by the government.</p>
+            <button id="calculate-ppf-btn" class="cta-button">Calculate</button>
+             <div id="ppf-results" class="results-container hidden">
+                <div id="ppf-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Invested</p><span id="ppf-invested-amount"></span></div>
+                        <div class="result-item"><p>Interest</p><span id="ppf-interest-earned"></span></div>
+                        <div class="result-item"><p>Maturity Value</p><span id="ppf-total-value"></span></div>
+                    </div>
+                    <div class="chart-container"><canvas id="ppf-chart"></canvas></div>
+                </div>
+                 <div class="results-actions">
+                    <button class="action-btn" id="share-ppf-btn">Share</button>
+                    <button class="action-btn" id="pdf-ppf-btn">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Gold Investment Calculator -->
+    <div id="gold-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="investment-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Gold Investment Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="gold-grams">Gold Weight (grams)</label>
+                <input type="number" id="gold-grams" value="10">
+            </div>
+             <div class="form-group">
+                <label for="gold-purchase-price">Purchase Price (per gram)</label>
+                <input type="number" id="gold-purchase-price" value="6500">
+            </div>
+            <div class="form-group">
+                <label for="gold-selling-price">Expected Selling Price (per gram)</label>
+                <input type="number" id="gold-selling-price" value="8000">
+            </div>
+            <button id="calculate-gold-btn" class="cta-button">Calculate Returns</button>
+            <div id="gold-results" class="results-container hidden">
+                 <div id="gold-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Invested</p><span id="gold-invested-amount"></span></div>
+                        <div class="result-item"><p>Profit</p><span id="gold-profit-amount"></span></div>
+                        <div class="result-item"><p>Return %</p><span id="gold-return-percent"></span></div>
+                    </div>
+                </div>
+                 <div class="results-actions">
+                    <button class="action-btn" id="share-gold-btn">Share</button>
+                    <button class="action-btn" id="pdf-gold-btn">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+     <!-- CAGR Calculator View -->
+    <div id="cagr-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="investment-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>CAGR Calculator</h2>
+        </header>
+        <div class="calculator-content">
+             <div class="form-group">
+                <label for="cagr-initial">Initial Value</label>
+                <input type="number" id="cagr-initial" value="100000">
+            </div>
+            <div class="form-group">
+                <label for="cagr-final">Final Value</label>
+                <input type="number" id="cagr-final" value="250000">
+            </div>
+            <div class="form-group">
+                <label for="cagr-years">Time Period (Years)</label>
+                <input type="number" id="cagr-years" value="5">
+            </div>
+            <button id="calculate-cagr-btn" class="cta-button">Calculate CAGR</button>
+            <div id="cagr-results" class="results-container hidden">
+                <div class="result-item">
+                    <p>Compound Annual Growth Rate</p>
+                    <span id="cagr-result-value"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMI Calculator View -->
+    <div id="emi-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="loans-view" aria-label="Go back to loan calculators"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>EMI Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                 <div class="label-wrapper">
+                    <label for="loan-amount">Loan Amount</label>
+                    <div class="tooltip-container">
+                        <span class="tooltip-trigger" tabindex="0">?</span>
+                        <div class="tooltip">The total amount of money you are borrowing from the lender.</div>
+                    </div>
+                </div>
+                <input type="number" id="loan-amount" value="1000000">
+                <p class="error-message" id="loan-amount-error"></p>
+                <input type="range" id="loan-amount-slider" min="10000" max="20000000" step="10000" value="1000000">
+            </div>
+            <div class="form-group">
+                <div class="label-wrapper">
+                    <label for="loan-interest">Interest Rate (% p.a.)</label>
+                    <div class="tooltip-container">
+                        <span class="tooltip-trigger" tabindex="0">?</span>
+                        <div class="tooltip">The annual interest rate charged on the loan amount.</div>
+                    </div>
+                </div>
+                <input type="number" id="loan-interest" value="8.5">
+                <p class="error-message" id="loan-interest-error"></p>
+                <input type="range" id="loan-interest-slider" min="1" max="20" step="0.1" value="8.5">
+            </div>
+            <div class="form-group">
+                <div class="label-wrapper">
+                    <label for="loan-tenure">Loan Tenure (Years)</label>
+                    <div class="tooltip-container">
+                        <span class="tooltip-trigger" tabindex="0">?</span>
+                        <div class="tooltip">The duration over which you will repay the loan.</div>
+                    </div>
+                </div>
+                <input type="number" id="loan-tenure" value="20">
+                <p class="error-message" id="loan-tenure-error"></p>
+                <input type="range" id="loan-tenure-slider" min="1" max="30" step="1" value="20">
+            </div>
+            <button id="calculate-emi-btn" class="cta-button">Calculate</button>
+            <div id="emi-results" class="results-container hidden">
+                <div id="emi-results-content">
+                    <div class="results-summary">
+                         <div class="result-item">
+                            <p>Monthly EMI</p>
+                            <span id="monthly-emi"></span>
+                        </div>
+                        <div class="result-item">
+                            <p>Principal Amount</p>
+                            <span id="principal-amount"></span>
+                        </div>
+                        <div class="result-item">
+                            <p>Total Interest</p>
+                            <span id="total-interest"></span>
+                        </div>
+                        <div class="result-item">
+                            <p>Total Payment</p>
+                            <span id="total-payment"></span>
+                        </div>
+                    </div>
+                    <div class="chart-container"><canvas id="emi-chart"></canvas></div>
+                </div>
+                 <div class="results-actions">
+                    <button class="action-btn" id="share-emi-btn">Share</button>
+                    <button class="action-btn" id="pdf-emi-btn">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loan Eligibility Calculator -->
+    <div id="eligibility-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="loans-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Loan Eligibility Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="eligibility-income">Gross Monthly Income</label>
+                <input type="number" id="eligibility-income" value="80000">
+            </div>
+             <div class="form-group">
+                <label for="eligibility-expense">Total Monthly Expenses (incl. other EMIs)</label>
+                <input type="number" id="eligibility-expense" value="20000">
+            </div>
+             <div class="form-group">
+                <label for="eligibility-interest">Interest Rate (% p.a.)</label>
+                <input type="number" id="eligibility-interest" value="9">
+            </div>
+             <div class="form-group">
+                <label for="eligibility-tenure">Loan Tenure (Years)</label>
+                <input type="number" id="eligibility-tenure" value="20">
+            </div>
+            <p class="disclaimer">Based on a 50% Fixed Obligation to Income Ratio (FOIR). This is an estimate.</p>
+            <button id="calculate-eligibility-btn" class="cta-button">Calculate Eligibility</button>
+            <div id="eligibility-results" class="results-container hidden">
+                <div class="results-summary">
+                    <div class="result-item">
+                        <p>Eligible Loan Amount</p>
+                        <span id="eligibility-amount"></span>
+                    </div>
+                     <div class="result-item">
+                        <p>Affordable EMI</p>
+                        <span id="eligibility-emi"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+     <!-- Home Loan Prepayment -->
+    <div id="prepayment-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="loans-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Home Loan Prepayment</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-section">
+                <h3>Original Loan Details</h3>
+                <div class="form-group">
+                    <label>Loan Amount</label>
+                    <input type="number" id="prepayment-amount" value="5000000">
+                </div>
+                <div class="form-group">
+                    <label>Interest Rate (% p.a.)</label>
+                    <input type="number" id="prepayment-interest" value="8.5">
+                </div>
+                 <div class="form-group">
+                    <label>Loan Tenure (Years)</label>
+                    <input type="number" id="prepayment-tenure" value="20">
+                </div>
+            </div>
+             <div class="form-section">
+                <h3>Prepayment Details</h3>
+                 <div class="form-group">
+                    <label>Prepayment Amount (one-time)</label>
+                    <input type="number" id="prepayment-extra" value="500000">
+                </div>
+            </div>
+            <button id="calculate-prepayment-btn" class="cta-button">Calculate Savings</button>
+            <div id="prepayment-results" class="results-container hidden">
+                <div id="prepayment-results-content">
+                     <div class="results-summary">
+                        <div class="result-item"><p>Interest Saved</p><span id="prepayment-interest-saved"></span></div>
+                        <div class="result-item"><p>Tenure Reduced By</p><span id="prepayment-tenure-saved"></span></div>
+                    </div>
+                    <div class="chart-container"><canvas id="prepayment-chart"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loan Comparison Calculator -->
+    <div id="loan-comparison-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="loans-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Loan Comparison</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="comparison-grid">
+                <div class="form-section">
+                    <h3>Loan A</h3>
+                    <div class="form-group">
+                        <label>Amount</label><input type="number" id="compare-amount-a" value="1000000">
+                    </div>
+                    <div class="form-group">
+                        <label>Interest (% p.a.)</label><input type="number" id="compare-interest-a" value="10.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Tenure (Years)</label><input type="number" id="compare-tenure-a" value="5">
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h3>Loan B</h3>
+                    <div class="form-group">
+                        <label>Amount</label><input type="number" id="compare-amount-b" value="1000000">
+                    </div>
+                    <div class="form-group">
+                        <label>Interest (% p.a.)</label><input type="number" id="compare-interest-b" value="11">
+                    </div>
+                    <div class="form-group">
+                        <label>Tenure (Years)</label><input type="number" id="compare-tenure-b" value="5">
+                    </div>
+                </div>
+            </div>
+            <button id="calculate-loan-comparison-btn" class="cta-button">Compare Loans</button>
+            <div id="loan-comparison-results" class="results-container hidden">
+                <div class="comparison-grid results-summary">
+                     <div class="result-item" id="compare-results-a">
+                        <h4>Loan A</h4>
+                        <p>EMI: <span id="compare-emi-a"></span></p>
+                        <p>Interest: <span id="compare-total-interest-a"></span></p>
+                        <p>Total: <span id="compare-total-payment-a"></span></p>
+                    </div>
+                    <div class="result-item" id="compare-results-b">
+                        <h4>Loan B</h4>
+                        <p>EMI: <span id="compare-emi-b"></span></p>
+                        <p>Interest: <span id="compare-total-interest-b"></span></p>
+                        <p>Total: <span id="compare-total-payment-b"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HRA Calculator View -->
+    <div id="hra-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="salary-payroll-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>HRA Exemption Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="hra-basic-salary">Basic Salary (Annual)</label>
+                <input type="number" id="hra-basic-salary" value="600000">
+            </div>
+            <div class="form-group">
+                <label for="hra-da">Dearness Allowance (DA, Annual)</label>
+                <input type="number" id="hra-da" value="0">
+            </div>
+            <div class="form-group">
+                <label for="hra-received">HRA Received (Annual)</label>
+                <input type="number" id="hra-received" value="240000">
+            </div>
+            <div class="form-group">
+                <label for="hra-rent-paid">Total Rent Paid (Annual)</label>
+                <input type="number" id="hra-rent-paid" value="300000">
+            </div>
+            <div class="form-group">
+                <label>Do you live in a metro city?</label>
+                <div class="btn-group">
+                    <button class="btn-group-item active" data-value="true">Yes</button>
+                    <button class="btn-group-item" data-value="false">No</button>
+                </div>
+                <input type="hidden" id="hra-is-metro" value="true">
+            </div>
+            <button id="calculate-hra-btn" class="cta-button">Calculate Exemption</button>
+            <div id="hra-results" class="results-container hidden">
+                <div id="hra-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Exempted HRA</p><span id="hra-exempted-amount"></span></div>
+                        <div class="result-item"><p>Taxable HRA</p><span id="hra-taxable-amount"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Income Tax Calculator View -->
+    <div id="income-tax-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="income-tax-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Income Tax Calculator</h2>
+        </header>
+        <div class="calculator-content">
+             <div class="form-group">
+                <label for="income-tax-income">Gross Annual Income</label>
+                <input type="number" id="income-tax-income" value="1000000">
+            </div>
+             <div class="form-group">
+                <label for="income-tax-deductions">Total Deductions (80C, 80D, etc.)</label>
+                <input type="number" id="income-tax-deductions" value="150000">
+            </div>
+            <div class="form-group">
+                <label>Select Tax Regime</label>
+                <div class="btn-group">
+                    <button class="btn-group-item" data-value="old">Old</button>
+                    <button class="btn-group-item active" data-value="new">New</button>
+                </div>
+                <input type="hidden" id="income-tax-regime" value="new">
+            </div>
+            <p class="disclaimer">For FY 2023-24. Standard Deduction included. Consult a tax professional for exact figures.</p>
+            <button id="calculate-income-tax-btn" class="cta-button">Calculate Tax</button>
+             <div id="income-tax-results" class="results-container hidden">
+                <div id="income-tax-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Total Tax Payable</p><span id="income-tax-payable"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tax Savings Calculator View -->
+    <div id="tax-savings-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="income-tax-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Tax Savings Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-section">
+                <h3>Section 80C Investments (Max ₹1,50,000)</h3>
+                <div class="form-group">
+                    <label for="tax-ppf">Public Provident Fund (PPF)</label>
+                    <input type="number" id="tax-ppf" value="0" min="0" class="tax-80c-input">
+                </div>
+                <div class="form-group">
+                    <label for="tax-elss">Equity Linked Savings Scheme (ELSS)</label>
+                    <input type="number" id="tax-elss" value="0" min="0" class="tax-80c-input">
+                </div>
+                <div class="form-group">
+                    <label for="tax-lic">Life Insurance Premium (LIC)</label>
+                    <input type="number" id="tax-lic" value="0" min="0" class="tax-80c-input">
+                </div>
+                 <div class="form-group">
+                    <label for="tax-home-loan">Home Loan Principal</label>
+                    <input type="number" id="tax-home-loan" value="0" min="0" class="tax-80c-input">
+                </div>
+                <div class="form-group">
+                    <label for="tax-other-80c">Other 80C (NSC, etc.)</label>
+                    <input type="number" id="tax-other-80c" value="0" min="0" class="tax-80c-input">
+                </div>
+            </div>
+            <div class="form-section">
+                 <h3>Section 80D (Health Insurance)</h3>
+                 <div class="form-group">
+                    <label for="tax-health-self">Self, Spouse & Children Premium</label>
+                    <input type="number" id="tax-health-self" value="0" min="0" class="tax-80d-input">
+                </div>
+                 <div class="form-group">
+                    <label for="tax-health-parents">Parents Premium</label>
+                    <input type="number" id="tax-health-parents" value="0" min="0" class="tax-80d-input">
+                </div>
+            </div>
+            
+            <button id="calculate-tax-savings-btn" class="cta-button">Calculate Savings</button>
+
+            <div id="tax-savings-results" class="results-container hidden">
+                <div id="tax-savings-results-content">
+                    <div class="results-summary">
+                         <div class="result-item">
+                            <p>Total Saving Amount</p>
+                            <span id="total-tax-saving-amount"></span>
+                        </div>
+                    </div>
+                    <div class="results-breakdown">
+                        <h4>Breakdown of Deductions:</h4>
+                        <ul id="tax-savings-breakdown-list"></ul>
+                    </div>
+                </div>
+                 <div class="results-actions">
+                    <button class="action-btn" id="share-tax-savings-btn">Share</button>
+                    <button class="action-btn" id="pdf-tax-savings-btn">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+     <!-- Gross Salary Calculator View -->
+    <div id="gross-salary-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="salary-payroll-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Gross Salary Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="gs-basic">Basic Salary (Monthly)</label>
+                <input type="number" id="gs-basic" value="50000">
+            </div>
+            <div class="form-group">
+                <label for="gs-hra-percent">HRA (% of Basic)</label>
+                <input type="number" id="gs-hra-percent" value="50">
+            </div>
+            <div class="form-group">
+                <label for="gs-da-percent">DA (% of Basic)</label>
+                <input type="number" id="gs-da-percent" value="10">
+            </div>
+            <div class="form-group">
+                <label for="gs-allowances">Other Allowances (Monthly)</label>
+                <input type="number" id="gs-allowances" value="5000">
+            </div>
+            <button id="calculate-gross-salary-btn" class="cta-button">Calculate Gross Salary</button>
+            <div id="gross-salary-results" class="results-container hidden">
+                <div id="gross-salary-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Gross Monthly Salary</p><span id="gs-total-salary"></span></div>
+                    </div>
+                    <div class="results-breakdown">
+                        <h4>Breakdown:</h4>
+                        <ul id="gs-breakdown-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <!-- Net Salary Calculator View -->
+    <div id="net-salary-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="salary-payroll-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Net Salary Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-section">
+                <h3>Earnings (Monthly)</h3>
+                <div class="form-group"><label for="ns-basic">Basic Salary</label><input type="number" id="ns-basic" value="50000"></div>
+                <div class="form-group"><label for="ns-hra">HRA</label><input type="number" id="ns-hra" value="25000"></div>
+                <div class="form-group"><label for="ns-special">Special Allowance</label><input type="number" id="ns-special" value="10000"></div>
+            </div>
+            <div class="form-section">
+                <h3>Deductions (Monthly)</h3>
+                <div class="form-group"><label for="ns-epf">EPF Contribution</label><input type="number" id="ns-epf" value="1800"></div>
+                <div class="form-group"><label for="ns-ptax">Professional Tax</label><input type="number" id="ns-ptax" value="200"></div>
+                <div class="form-group"><label for="ns-insurance">Insurance</label><input type="number" id="ns-insurance" value="500"></div>
+            </div>
+            <button id="calculate-net-salary-btn" class="cta-button">Calculate Net Salary</button>
+            <div id="net-salary-results" class="results-container hidden">
+                <div id="net-salary-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Gross Salary</p><span id="ns-gross-salary"></span></div>
+                        <div class="result-item"><p>Total Deductions</p><span id="ns-total-deductions"></span></div>
+                        <div class="result-item"><p>Net Salary</p><span id="ns-net-salary"></span></div>
+                    </div>
+                    <div class="results-breakdown">
+                        <h4>Salary Breakdown</h4>
+                        <ul id="net-salary-breakdown-list"></ul>
+                    </div>
+                    <div class="chart-container"><canvas id="net-salary-chart"></canvas></div>
+                </div>
+                <div class="results-actions">
+                    <button class="action-btn" id="share-net-salary-btn">Share</button>
+                    <button class="action-btn" id="pdf-net-salary-btn">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gratuity Calculator View -->
+    <div id="gratuity-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="salary-payroll-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Gratuity Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="gratuity-salary">Last Drawn Salary (Basic + DA, Monthly)</label>
+                <input type="number" id="gratuity-salary" value="60000">
+            </div>
+            <div class="form-group">
+                <label for="gratuity-years">Years of Service</label>
+                <input type="number" id="gratuity-years" value="7">
+            </div>
+            <p class="disclaimer">As per the Payment of Gratuity Act, 1972. You are eligible after 5 years of service.</p>
+            <button id="calculate-gratuity-btn" class="cta-button">Calculate Gratuity</button>
+            <div id="gratuity-results" class="results-container hidden">
+                <div id="gratuity-results-content">
+                    <div class="result-item">
+                        <p>Estimated Gratuity Amount</p>
+                        <span id="gratuity-amount"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TDS Calculator View -->
+    <div id="tds-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="income-tax-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>TDS Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="tds-income">Total Income/Payment</label>
+                <input type="number" id="tds-income" value="1200000">
+            </div>
+            <div class="form-group">
+                <label for="tds-section">TDS Section</label>
+                <select id="tds-section">
+                    <option value="192" selected>192 - Salary</option>
+                    <option value="194J">194J - Professional Fees (10%)</option>
+                    <option value="194I">194I - Rent (10%)</option>
+                    <option value="194C">194C - Contractor (1%)</option>
+                </select>
+            </div>
+            <p class="disclaimer">Calculates TDS based on common sections. Salary TDS is an estimate based on tax slabs.</p>
+            <button id="calculate-tds-btn" class="cta-button">Calculate TDS</button>
+            <div id="tds-results" class="results-container hidden">
+                 <div class="results-summary">
+                    <div class="result-item"><p>TDS to be Deducted</p><span id="tds-amount"></span></div>
+                 </div>
+            </div>
+        </div>
+    </div>
+    
+     <!-- Advance Tax Calculator View -->
+    <div id="advance-tax-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="income-tax-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Advance Tax Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="adv-tax-income">Estimated Annual Income</label>
+                <input type="number" id="adv-tax-income" value="1500000">
+            </div>
+            <div class="form-group">
+                <label for="adv-tax-deductions">Deductions (for Old Regime)</label>
+                <input type="number" id="adv-tax-deductions" value="150000">
+            </div>
+            <div class="form-group">
+                <label>Tax Regime</label>
+                <select id="adv-tax-regime">
+                    <option value="new">New Regime</option>
+                    <option value="old">Old Regime</option>
+                </select>
+            </div>
+            <p class="disclaimer">Estimates total advance tax. Pay in installments: 15% (Jun), 45% (Sep), 75% (Dec), 100% (Mar).</p>
+            <button id="calculate-adv-tax-btn" class="cta-button">Calculate</button>
+            <div id="adv-tax-results" class="results-container hidden">
+                <div class="result-item">
+                    <p>Total Advance Tax Payable</p>
+                    <span id="adv-tax-payable"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8th Pay Commission Calculator -->
+    <div id="8th-pay-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="salary-payroll-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>8th Pay Commission Estimator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="pay8-basic">Current Basic Pay (7th CPC)</label>
+                <input type="number" id="pay8-basic" value="50000">
+            </div>
+            <div class="form-group">
+                <label for="pay8-fitment">Fitment Factor</label>
+                <input type="number" id="pay8-fitment" value="2.80" step="0.01">
+            </div>
+            <p class="disclaimer">This is a speculative calculator based on common expectations. Official figures are not yet released.</p>
+            <button id="calculate-pay8-btn" class="cta-button">Estimate New Basic Pay</button>
+            <div id="pay8-results" class="results-container hidden">
+                <div class="result-item">
+                    <p>Estimated New Basic Pay (8th CPC)</p>
+                    <span id="pay8-new-basic"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leave Encashment Calculator -->
+    <div id="leave-encashment-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="salary-payroll-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Leave Encashment Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="le-basic">Monthly Basic Salary</label>
+                <input type="number" id="le-basic" value="60000">
+            </div>
+            <div class="form-group">
+                <label for="le-da">Monthly Dearness Allowance (DA)</label>
+                <input type="number" id="le-da" value="5000">
+            </div>
+            <div class="form-group">
+                <label for="le-days">Number of Leave Days to Encash</label>
+                <input type="number" id="le-days" value="30">
+            </div>
+            <button id="calculate-le-btn" class="cta-button">Calculate</button>
+            <div id="le-results" class="results-container hidden">
+                <div class="result-item">
+                    <p>Leave Encashment Amount</p>
+                    <span id="le-amount"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Special Allowances Calculator -->
+    <div id="special-allowances-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="salary-payroll-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Special Allowances Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="sa-cea">Children Education Allowance (CEA) Received</label>
+                <input type="number" id="sa-cea" value="3000">
+            </div>
+            <div class="form-group">
+                <label for="sa-children">Number of Children (Max 2 for exemption)</label>
+                <input type="number" id="sa-children" value="2" max="2" min="0">
+            </div>
+            <p class="disclaimer">Simplified calculator for CEA exemption (₹100/month/child).</p>
+            <button id="calculate-sa-btn" class="cta-button">Calculate</button>
+            <div id="sa-results" class="results-container hidden">
+                <div class="results-summary">
+                    <div class="result-item"><p>Exempted Amount</p><span id="sa-exempted"></span></div>
+                    <div class="result-item"><p>Taxable Amount</p><span id="sa-taxable"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bonus Calculator -->
+    <div id="bonus-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="salary-payroll-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Bonus Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="bonus-basic">Annual Basic Salary</label>
+                <input type="number" id="bonus-basic" value="600000">
+            </div>
+            <div class="form-group">
+                <label for="bonus-percent">Bonus Percentage (%)</label>
+                <input type="number" id="bonus-percent" value="8.33">
+            </div>
+            <button id="calculate-bonus-btn" class="cta-button">Calculate</button>
+            <div id="bonus-results" class="results-container hidden">
+                <div class="result-item">
+                    <p>Total Bonus Amount</p>
+                    <span id="bonus-amount"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Salary Slip Generator -->
+    <div id="salary-slip-generator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="salary-payroll-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Salary Slip Generator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-section">
+                <h3>Employee Details</h3>
+                <div class="form-group"><label>Employee Name</label><input type="text" id="slip-name" value="John Doe"></div>
+                <div class="form-group"><label>Designation</label><input type="text" id="slip-designation" value="Software Engineer"></div>
+                <div class="form-group"><label>Month/Year</label><input type="text" id="slip-month" value="October 2024"></div>
+            </div>
+             <div class="comparison-grid">
+                <div class="form-section">
+                    <h3>Earnings</h3>
+                    <div class="form-group"><label>Basic</label><input type="number" id="slip-basic" value="50000"></div>
+                    <div class="form-group"><label>HRA</label><input type="number" id="slip-hra" value="25000"></div>
+                    <div class="form-group"><label>Allowances</label><input type="number" id="slip-allowances" value="10000"></div>
+                </div>
+                 <div class="form-section">
+                    <h3>Deductions</h3>
+                    <div class="form-group"><label>EPF</label><input type="number" id="slip-epf" value="1800"></div>
+                    <div class="form-group"><label>Professional Tax</label><input type="number" id="slip-ptax" value="200"></div>
+                    <div class="form-group"><label>TDS</label><input type="number" id="slip-tds" value="2500"></div>
+                </div>
+            </div>
+            <button id="generate-slip-btn" class="cta-button">Generate Slip</button>
+            <div id="slip-results" class="results-container hidden">
+                <div id="salary-slip-content">
+                    <h3 id="slip-header-title">Salary Slip</h3>
+                    <div class="slip-header">
+                        <div>
+                            <p><strong>Employee:</strong> <span id="slip-res-name"></span></p>
+                            <p><strong>Designation:</strong> <span id="slip-res-designation"></span></p>
+                        </div>
+                        <div>
+                            <p><strong>For:</strong> <span id="slip-res-month"></span></p>
+                        </div>
+                    </div>
+                    <div class="slip-body">
+                        <div class="slip-column">
+                            <h4>Earnings</h4>
+                            <ul id="slip-res-earnings"></ul>
+                        </div>
+                        <div class="slip-column">
+                            <h4>Deductions</h4>
+                            <ul id="slip-res-deductions"></ul>
+                        </div>
+                    </div>
+                    <div class="slip-footer">
+                        <p><strong>Gross Salary:</strong> <span id="slip-res-gross"></span></p>
+                        <p><strong>Total Deductions:</strong> <span id="slip-res-total-deductions"></span></p>
+                        <p class="net-salary"><strong>Net Salary:</strong> <span id="slip-res-net"></span></p>
+                    </div>
+                </div>
+                <div class="results-actions">
+                    <button class="action-btn" id="pdf-slip-btn">Download PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Professional Tax Calculator -->
+    <div id="professional-tax-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="salary-payroll-calculators-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Professional Tax Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="ptax-salary">Gross Monthly Salary</label>
+                <input type="number" id="ptax-salary" value="85000">
+            </div>
+             <div class="form-group">
+                <label for="ptax-state">State</label>
+                <select id="ptax-state">
+                    <option value="MH">Maharashtra</option>
+                </select>
+            </div>
+            <p class="disclaimer">Currently supports Maharashtra slabs only. This is an estimate.</p>
+            <button id="calculate-ptax-btn" class="cta-button">Calculate</button>
+            <div id="ptax-results" class="results-container hidden">
+                <div class="result-item">
+                    <p>Monthly Professional Tax</p>
+                    <span id="ptax-amount"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+     <!-- GST Calculator View -->
+    <div id="gst-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="business-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>GST Calculator</h2>
+        </header>
+        <div class="calculator-content">
+             <div class="form-group">
+                <label for="gst-amount">Amount</label>
+                <input type="number" id="gst-amount" value="1000">
+            </div>
+             <div class="form-group">
+                <label for="gst-rate">GST Rate (%)</label>
+                <input type="number" id="gst-rate" value="18">
+            </div>
+            <div class="btn-group">
+                <button class="btn-group-item active" data-value="add">Add GST</button>
+                <button class="btn-group-item" data-value="remove">Remove GST</button>
+            </div>
+            <input type="hidden" id="gst-type" value="add">
+            <button id="calculate-gst-btn" class="cta-button">Calculate</button>
+            <div id="gst-results" class="results-container hidden">
+                <div id="gst-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Base Amount</p><span id="gst-base-amount"></span></div>
+                        <div class="result-item"><p>GST Amount</p><span id="gst-tax-amount"></span></div>
+                        <div class="result-item"><p>Total Amount</p><span id="gst-total-amount"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+     <!-- P&L Calculator View -->
+    <div id="pl-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="business-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Profit & Loss Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group"><label for="pl-revenue">Total Revenue</label><input type="number" id="pl-revenue" value="500000"></div>
+            <div class="form-group"><label for="pl-cogs">Cost of Goods Sold (COGS)</label><input type="number" id="pl-cogs" value="200000"></div>
+            <div class="form-group"><label for="pl-expenses">Operating Expenses</label><input type="number" id="pl-expenses" value="100000"></div>
+            <button id="calculate-pl-btn" class="cta-button">Calculate</button>
+            <div id="pl-results" class="results-container hidden">
+                <div id="pl-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Gross Profit</p><span id="pl-gross-profit"></span></div>
+                        <div class="result-item"><p>Net Profit</p><span id="pl-net-profit"></span></div>
+                        <div class="result-item"><p>Net Profit Margin</p><span id="pl-net-margin"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Calculator View -->
+    <div id="invoice-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="business-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Invoice Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div id="invoice-items-container">
+                <div class="invoice-item-row">
+                    <input type="text" class="invoice-item-desc" placeholder="Item Description">
+                    <input type="number" class="invoice-item-qty" placeholder="Qty" value="1">
+                    <input type="number" class="invoice-item-price" placeholder="Price">
+                </div>
+            </div>
+            <button id="add-invoice-item-btn" class="cta-button secondary">Add Item</button>
+            <div class="form-group">
+                <label for="invoice-gst-rate">GST Rate (%)</label>
+                <input type="number" id="invoice-gst-rate" value="18">
+            </div>
+            <button id="calculate-invoice-btn" class="cta-button">Generate Total</button>
+            <div id="invoice-results" class="results-container hidden">
+                <div id="invoice-results-content">
+                    <div class="results-breakdown">
+                        <ul id="invoice-summary-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Currency Converter View -->
+    <div id="currency-converter-view" class="view">
+         <header class="view-header">
+            <button class="back-btn" data-target="utilities-view" aria-label="Go back to utility calculators"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Currency Converter</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="currency-amount">Amount</label>
+                <input type="number" id="currency-amount" value="100">
+            </div>
+            <div class="currency-converter-box">
+                <div class="form-group">
+                    <div class="label-wrapper">
+                        <label for="currency-from">From</label>
+                        <div class="tooltip-container">
+                            <span class="tooltip-trigger" tabindex="0">?</span>
+                            <div class="tooltip">The currency you are converting from.</div>
+                        </div>
+                    </div>
+                    <select id="currency-from">
+                        <option value="INR">INR (Indian Rupee)</option>
+                        <option value="USD" selected>USD (US Dollar)</option>
+                        <option value="EUR">EUR (Euro)</option>
+                        <option value="GBP">GBP (British Pound)</option>
+                        <option value="AED">AED (UAE Dirham)</option>
+                    </select>
+                </div>
+                <button id="currency-swap-btn" aria-label="Swap currencies">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.0001 11H4V13H16.0001V16L20.0001 12L16.0001 8V11ZM8.00005 3L4.00005 7L8.00005 11V8H20V6H8.00005V3Z"></path></svg>
+                </button>
+                <div class="form-group">
+                    <div class="label-wrapper">
+                        <label for="currency-to">To</label>
+                         <div class="tooltip-container">
+                            <span class="tooltip-trigger" tabindex="0">?</span>
+                            <div class="tooltip">The currency you are converting to.</div>
+                        </div>
+                    </div>
+                    <select id="currency-to">
+                        <option value="INR" selected>INR (Indian Rupee)</option>
+                        <option value="USD">USD (US Dollar)</option>
+                        <option value="EUR">EUR (Euro)</option>
+                        <option value="GBP">GBP (British Pound)</option>
+                        <option value="AED">AED (UAE Dirham)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="currency-result" class="results-container">
+                 <div class="result-item">
+                    <p id="currency-result-label">100 USD to INR</p>
+                    <span id="currency-result-value"></span>
+                </div>
+            </div>
+             <div class="tooltip-container" style="text-align: center; margin-top: 1rem;">
+                <p class="disclaimer">Note: Rates are illustrative and not real-time.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interest Calculator View -->
+    <div id="interest-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="utilities-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Interest Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="interest-principal">Principal Amount</label>
+                <input type="number" id="interest-principal" value="50000">
+            </div>
+            <div class="form-group">
+                <label for="interest-rate">Rate of Interest (% p.a.)</label>
+                <input type="number" id="interest-rate" value="8">
+            </div>
+            <div class="form-group">
+                <label for="interest-time">Time Period (Years)</label>
+                <input type="number" id="interest-time" value="5">
+            </div>
+            <button id="calculate-interest-btn" class="cta-button">Calculate</button>
+            <div id="interest-results" class="results-container hidden">
+                <div id="interest-results-content">
+                    <div class="results-summary">
+                        <div class="result-item"><p>Simple Interest</p><span id="interest-simple-total"></span></div>
+                        <div class="result-item"><p>Compound Interest</p><span id="interest-compound-total"></span></div>
+                    </div>
+                    <div class="chart-container"><canvas id="interest-chart"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inflation Calculator View -->
+    <div id="inflation-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="utilities-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>Inflation Calculator</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="form-group">
+                <label for="inflation-amount">Current Amount</label>
+                <input type="number" id="inflation-amount" value="100000">
+            </div>
+            <div class="form-group">
+                <label for="inflation-rate">Expected Inflation Rate (% p.a.)</label>
+                <input type="number" id="inflation-rate" value="6">
+            </div>
+            <div class="form-group">
+                <label for="inflation-years">Number of Years</label>
+                <input type="number" id="inflation-years" value="10">
+            </div>
+            <button id="calculate-inflation-btn" class="cta-button">Calculate</button>
+            <div id="inflation-results" class="results-container hidden">
+                <div id="inflation-results-content">
+                     <div class="result-item">
+                        <p>Future Value</p>
+                        <span id="inflation-future-value"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- EMI vs Rent View -->
+    <div id="emi-rent-calculator-view" class="view">
+        <header class="view-header">
+            <button class="back-btn" data-target="utilities-view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8284 12.0007L16.7782 16.9504L15.364 18.3646L8.99996 12.0007L15.364 5.63672L16.7782 7.05093L11.8284 12.0007Z"></path></svg></button>
+            <h2>EMI vs Rent Comparison</h2>
+        </header>
+        <div class="calculator-content">
+            <div class="comparison-grid">
+                <div class="form-section">
+                    <h3>Renting Details</h3>
+                    <div class="form-group"><label>Monthly Rent</label><input type="number" id="rent-monthly" value="20000"></div>
+                    <div class="form-group"><label>Annual Rent Increase (%)</label><input type="number" id="rent-increase" value="5"></div>
+                </div>
+                <div class="form-section">
+                    <h3>Buying Details</h3>
+                    <div class="form-group"><label>Property Value</label><input type="number" id="buy-value" value="5000000"></div>
+                    <div class="form-group"><label>Down Payment</label><input type="number" id="buy-downpayment" value="1000000"></div>
+                    <div class="form-group"><label>Loan Interest (% p.a.)</label><input type="number" id="buy-interest" value="8.5"></div>
+                </div>
+            </div>
+             <div class="form-group">
+                <label for="rent-tenure">Comparison Period (Years)</label>
+                <input type="number" id="rent-tenure" value="20">
+            </div>
+            <button id="calculate-emi-rent-btn" class="cta-button">Compare</button>
+            <div id="emi-rent-results" class="results-container hidden">
+                <div class="comparison-grid results-summary">
+                     <div class="result-item" id="rent-results-box">
+                        <h4>Renting</h4>
+                        <p>Total Rent Paid: <span id="rent-total-paid"></span></p>
+                    </div>
+                    <div class="result-item" id="buy-results-box">
+                        <h4>Buying</h4>
+                        <p>Total Paid (EMI + Down): <span id="buy-total-paid"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- History View -->
+    <div id="history-view" class="view">
+        <header class="view-header">
+            <h2>History</h2>
+        </header>
+        <div id="history-content" class="history-list">
+            <p class="empty-state">No calculations yet.</p>
+        </div>
+        <button id="clear-history-btn" class="cta-button secondary hidden">Clear History</button>
+    </div>
+
+    <!-- Settings View -->
+    <div id="settings-view" class="view">
+        <header class="view-header">
+            <h2>Settings</h2>
+        </header>
+        <div class="settings-list">
+            <div class="setting-item">
+                <span>Theme</span>
+                <div class="theme-switcher">
+                    <button id="light-theme-btn" class="theme-btn active" aria-label="Switch to light theme">Light</button>
+                    <button id="dark-theme-btn" class="theme-btn" aria-label="Switch to dark theme">Dark</button>
+                </div>
+            </div>
+             <div class="setting-item">
+                <label for="default-currency">Default Currency</label>
+                <select id="default-currency">
+                    <option value="INR">INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                </select>
+            </div>
+            <a href="mailto:feedback@example.com" class="setting-item link">
+                <span>Provide Feedback</span>
+                <span>></span>
+            </a>
+             <div class="setting-item">
+                <span>About</span>
+                <span>FinCal v1.0</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ad Container -->
+    <div id="ad-container-wrapper" class="ad-container" style="display: none;">
+        <script async="async" data-cfasync="false" src="//scornfacultative.com/5c4aad8bdae9283013287cdcf43f80ed/invoke.js"></script>
+        <div id="container-5c4aad8bdae9283013287cdcf43f80ed"></div>
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="home-view" aria-label="Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.0007 2.63135L4.00069 9.25056V20.0001H11.0007V14.0001H13.0007V20.0001H20.0007V9.25056L12.0007 2.63135Z"></path></svg>
+        <span>Home</span>
+    </button>
+    <button class="nav-btn" data-target="history-view" aria-label="History">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C17.52 2 22 6.48 22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2ZM12 4C7.58 4 4 7.58 4 12C4 16.42 7.58 20 12 20C16.42 20 20 16.42 20 12C20 7.58 16.42 4 12 4ZM13 7V11H17V13H11V7H13Z"></path></svg>
+        <span>History</span>
+    </button>
+    <button class="nav-btn" data-target="settings-view" aria-label="Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L21.5 6.5V17.5L12 23L2.5 17.5V6.5L12 1ZM12 3.31096L5.5 7.55153V16.4485L12 20.6891L18.5 16.4485V7.55153L12 3.31096ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM12 14C13.1046 14 14 13.1046 14 12C14 10.8954 13.1046 10 12 10C10.8954 10 10 10.8954 10 12C10 13.1046 10.8954 14 12 14Z"></path></svg>
+        <span>Settings</span>
+    </button>
+  </nav>
+
+  <script type="module" src="index.tsx"></script>
+</body>
+</html>
